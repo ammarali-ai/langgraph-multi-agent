@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    command: ["python", "-m", "src.server"]
+
+  ui:
+    build: .
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    command: ["python", "-m", "ui.demo"]
+    depends_on:
+      - api
