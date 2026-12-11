@@ -124,21 +124,21 @@ a human approval gate and guaranteed termination, at zero running cost. Next ste
 
 # References
 
-[1] LangChain, "LangGraph documentation." [Online]. Available: https://langchain-ai.github.io/langgraph/
+[1] LangChain, "LangGraph documentation." [Online]. Available: https://langchain-ai.github.io/langgraph/. [Accessed: 11 Dec. 2026].
 
-[2] LangChain, "LangChain Python documentation." [Online]. Available: https://python.langchain.com/
+[2] LangChain, "LangChain Python documentation." [Online]. Available: https://python.langchain.com/. [Accessed: 11 Dec. 2026].
 
-[3] Pydantic, "Pydantic documentation." [Online]. Available: https://docs.pydantic.dev/
+[3] Pydantic, "Pydantic documentation." [Online]. Available: https://docs.pydantic.dev/. [Accessed: 11 Dec. 2026].
 
-[4] Google, "Gemini API documentation." [Online]. Available: https://ai.google.dev/gemini-api/docs
+[4] Google, "Gemini API documentation." [Online]. Available: https://ai.google.dev/gemini-api/docs. [Accessed: 11 Dec. 2026].
 
-[5] OpenAI, "OpenAI API documentation." [Online]. Available: https://platform.openai.com/docs
+[5] OpenAI, "OpenAI API documentation." [Online]. Available: https://platform.openai.com/docs. [Accessed: 11 Dec. 2026].
 
-[6] FastAPI, "FastAPI documentation." [Online]. Available: https://fastapi.tiangolo.com/
+[6] FastAPI, "FastAPI documentation." [Online]. Available: https://fastapi.tiangolo.com/. [Accessed: 11 Dec. 2026].
 
-[7] Gradio, "Gradio documentation." [Online]. Available: https://www.gradio.app/docs
+[7] Gradio, "Gradio documentation." [Online]. Available: https://www.gradio.app/docs. [Accessed: 11 Dec. 2026].
 
-[8] Tavily, "Tavily documentation." [Online]. Available: https://docs.tavily.com/
+[8] Tavily, "Tavily documentation." [Online]. Available: https://docs.tavily.com/. [Accessed: 11 Dec. 2026].
 
 # Appendix A: Reproducibility
 
@@ -158,8 +158,8 @@ This project was built with AI coding assistance; the repository includes a `CLA
 for Claude Code. On 11 December 2026, Claude (Anthropic), acting as AdlNexa's CTO assistant, added the
 free Gemini option, fixed the Critic's round counter, re-ran the tests and wrote this report. Muhammad
 Ammar Ali chose the project and its design goals and is responsible for it. The statement that the
-author has reviewed and reproduced the results becomes true only after he runs the tests and the demo
-himself, and he should be able to explain each part without help before presenting it. This report must
+author has reviewed and reproduced the results becomes true only after the author runs the tests and the demo,
+and the author should be able to explain each part without help before presenting it. This report must
 not be submitted to a university or employer as unaided original work.
 
 # Appendix C: Change log
