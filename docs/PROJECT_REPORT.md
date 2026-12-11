@@ -13,7 +13,7 @@ a Critic checks the result and either approves it or sends it back for revision.
 the plan before any code runs, and the revision loop stops after a fixed number of rounds. The system
 runs on Google Gemini's free tier [4] by default or on OpenAI GPT-4o [5], and offers a command-line
 demo, a Gradio web page [7] and a FastAPI server [6] with live streaming. All **24 of 24** automatic
-tests pass with a fake model and no API key. End-to-end evaluation with a live model is planned as the next phase of work.
+tests pass with a fake model and no API key. The system has not yet been run end to end with a live model, so no accuracy or quality figure is claimed; that evaluation is planned as the next phase of work.
 
 Repository: https://github.com/ammarali-ai/langgraph-multi-agent (portfolio project, not client work).
 
@@ -156,7 +156,7 @@ python -m ui.demo                 # Gradio web page
 This project was built with AI coding assistance; the repository includes a `CLAUDE.md` file of rules
 for Claude Code. On 11 December 2026, Claude (Anthropic), acting as AdlNexa's CTO assistant, added the
 free Gemini option, fixed the Critic's round counter, re-ran the tests and wrote this report. Muhammad
-Ammar Ali chose the project and its design goals and is responsible for it. The author's own verification of the results is recorded by signing the declaration. Any academic or professional use of this report should include this statement.
+Ammar Ali chose the project and its design goals and is responsible for it. The author's own verification of the results is recorded by signing the declaration. This report must not be submitted to a university, journal or employer as the author's own unaided work; any such use must follow the institution's AI policy and include this statement.
 
 # Appendix C: Change log
 
