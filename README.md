@@ -38,6 +38,17 @@ a Gradio web UI, and a CLI demo.
          └─────────────────────┘
 ```
 
+## Project status (11 December 2026)
+
+| Item | Status |
+|---|---|
+| Offline test suite | **24 of 24 pass** (no API key needed) |
+| End-to-end run with a real model | Not yet done (needs a free Gemini key) |
+| Public deployment | Not deployed. Code execution is not sandboxed and the API has no auth, so local use only |
+| Accuracy / quality figures | None claimed; none measured yet |
+
+Full write-up: [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md).
+
 ---
 
 ## Why this exists
@@ -77,7 +88,7 @@ orchestration**. Every design choice is made to be:
 ## Project layout
 
 ```
-project1-langgraph/
+langgraph-multi-agent/
 ├── README.md                    ← this file
 ├── CLAUDE.md                    ← project rules / behavior contract
 ├── requirements.txt
@@ -299,6 +310,14 @@ with mocked node functions.
 - **PostgresSaver** — replace MemorySaver for multi-process/multi-user persistence
 - **HITL in the HTTP path** — request/response is a poor fit; would need WebSocket or session token
 - **Auth on the FastAPI endpoints** — no auth in v1, do not deploy publicly as-is
+
+---
+
+## AI assistance
+
+Built with AI coding assistance (see `CLAUDE.md`). The free Gemini option and the
+report were added with Claude on 11 December 2026. Details in the
+[project report](docs/PROJECT_REPORT.md#10-ai-assistance-and-authorship).
 
 ---
 

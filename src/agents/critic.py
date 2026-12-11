@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from langchain_core.messages import SystemMessage, HumanMessage
 
 from src.llm import get_llm
+from src.routing import MAX_ITERATIONS
 from src.state import AgentState
 
 
@@ -43,7 +44,7 @@ async def critic_node(state: AgentState, llm=None) -> dict:
             f"Task: {state['task']}\n\n"
             f"Code:\n{state.get('code', '(none)')}\n\n"
             f"Execution output:\n{state.get('code_output', '(none)')}\n\n"
-            f"Iteration: {state.get('iteration_count', 0) + 1} of 3"
+            f"Iteration: {state.get('iteration_count', 0) + 1} of {MAX_ITERATIONS}"
         )),
     ])
 
