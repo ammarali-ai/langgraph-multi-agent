@@ -65,7 +65,7 @@ orchestration**. Every design choice is made to be:
 | **Pure routing functions** | Routers contain zero LLM calls and zero I/O. They only inspect state and return a key. Easy to unit-test, impossible to deadlock. |
 | **Iteration cap inside the router** | The cap fires regardless of what the LLM decides — the LLM cannot trap itself. |
 | **`iteration_count` incremented inside the Critic node, not the router** | Counter changes show up in LangSmith traces. Routers should be observable through their inputs alone. |
-| **GPT-4o backbone** | Best instruction-following for structured output among practical price points. Swap in [src/llm.py](src/llm.py). |
+| **Gemini (free) or GPT-4o backbone** | Runs on Gemini 3.5 Flash-Lite's free tier by default; set `OPENAI_API_KEY` to use GPT-4o instead. Swap in [src/llm.py](src/llm.py). |
 | **Subprocess code executor (v1)** | Free, zero-config. Fine for local single-user demo. Replace with E2B for any public deployment. |
 | **Tavily search only (v1)** | Returns LLM-ready snippets. RAG/FAISS deferred to v2 — adds 200 lines of plumbing for marginal demo benefit. |
 | **MemorySaver checkpointer** | Required for HITL resume (interrupt_before needs persistent thread state). For prod, swap to PostgresSaver. |
@@ -88,7 +88,7 @@ project1-langgraph/
 ├── docker-compose.yml
 ├── src/
 │   ├── state.py                 ← AgentState TypedDict + Finding
-│   ├── llm.py                   ← shared GPT-4o factory
+│   ├── llm.py                   ← shared LLM factory (Gemini or OpenAI)
 │   ├── routing.py               ← pure conditional routers + MAX_ITERATIONS
 │   ├── graph.py                 ← StateGraph assembly + build_graph()
 │   ├── server.py                ← FastAPI streaming server
@@ -126,7 +126,7 @@ pip install -r requirements.txt
 
 # 2. Configure secrets
 copy .env.example .env
-# Edit .env and fill in OPENAI_API_KEY, TAVILY_API_KEY, LANGCHAIN_API_KEY
+# Edit .env: GEMINI_API_KEY is enough to run for free (OPENAI_API_KEY, TAVILY_API_KEY and LANGCHAIN_API_KEY are optional)
 
 # 3. Run the offline test suite (no API keys required)
 pytest tests/ -v
