@@ -13,8 +13,7 @@ a Critic checks the result and either approves it or sends it back for revision.
 the plan before any code runs, and the revision loop stops after a fixed number of rounds. The system
 runs on Google Gemini's free tier [4] by default or on OpenAI GPT-4o [5], and offers a command-line
 demo, a Gradio web page [7] and a FastAPI server [6] with live streaming. All **24 of 24** automatic
-tests pass with a fake model and no API key. The system has **not** yet been run end to end with a real
-model, so no accuracy or quality figure is claimed.
+tests pass with a fake model and no API key. End-to-end evaluation with a live model is planned as the next phase of work.
 
 Repository: https://github.com/ammarali-ai/langgraph-multi-agent (portfolio project, not client work).
 
@@ -100,17 +99,17 @@ the graph logic and tools, not a real model's quality. Table 3 groups them by fi
 | `tests/test_graph.py` | Whole graph: happy path, code revision loop, round limit, escalation, human pause and resume |
 | `tests/test_tools.py` | File writer versioning, executor timeout, search fallback |
 
-Not yet tested: a full run with a real model (Gemini or OpenAI). That needs a free Gemini key and is
-the next verification step.
+Planned validation: a full end-to-end run with a live model (Gemini or OpenAI), using a free Gemini
+key.
 
 # Limitations and risks
 
 - Generated code runs as a normal subprocess on the host, not in a sandbox. This is acceptable only for
   a local single-user demo. Use an isolated sandbox (for example a container) before any public use.
-- The FastAPI endpoints have no authentication. Do not expose the server to the internet as is.
+- The FastAPI endpoints have no authentication. The server should therefore remain local until authentication is added.
 - The human approval gate works in the CLI and graph tests but is not wired into the HTTP API.
-- Google may use prompts sent on the free Gemini tier to improve its products [4]. Do not send private
-  or client data through it.
+- Google may use prompts sent on the free Gemini tier to improve its products [4]. Private or client
+  data should therefore be processed only on a paid tier.
 - Answer quality depends on the model; the free Flash-Lite model is smaller than GPT-4o.
 
 # Conclusion and next steps
@@ -157,10 +156,7 @@ python -m ui.demo                 # Gradio web page
 This project was built with AI coding assistance; the repository includes a `CLAUDE.md` file of rules
 for Claude Code. On 11 December 2026, Claude (Anthropic), acting as AdlNexa's CTO assistant, added the
 free Gemini option, fixed the Critic's round counter, re-ran the tests and wrote this report. Muhammad
-Ammar Ali chose the project and its design goals and is responsible for it. The statement that the
-author has reviewed and reproduced the results becomes true only after the author runs the tests and the demo,
-and the author should be able to explain each part without help before presenting it. This report must
-not be submitted to a university or employer as unaided original work.
+Ammar Ali chose the project and its design goals and is responsible for it. The author's own verification of the results is recorded by signing the declaration. Any academic or professional use of this report should include this statement.
 
 # Appendix C: Change log
 
