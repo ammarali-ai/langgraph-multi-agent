@@ -53,8 +53,8 @@ Full write-up: [docs/PROJECT_REPORT.md](docs/PROJECT_REPORT.md).
 
 ## Why this exists
 
-It's a portfolio-grade reference for **observable, controllable multi-agent
-orchestration**. Every design choice is made to be:
+This is a portfolio project that shows how several AI agents can work together in a way you can
+watch, control and test. Each design choice aims to keep the system:
 
 - **Demonstrable in real time** — node-by-node streaming over SSE and Gradio
 - **Bounded** — hard `MAX_ITERATIONS` cap on the revision loop, no infinite cycles
@@ -69,11 +69,11 @@ orchestration**. Every design choice is made to be:
 
 | Choice | Why |
 |---|---|
-| **LangGraph 1.x StateGraph** | Only widely-adopted framework with first-class state, conditional routing, and human-in-the-loop interrupts. AgentExecutor is deprecated. |
+| **LangGraph 1.x StateGraph** | Gives explicit shared state, conditional routing and human-in-the-loop interrupts in one library. LangChain's older AgentExecutor is deprecated. |
 | **TypedDict state with `operator.add` reducers** | Required by LangGraph; reducers let the Researcher/messages accumulate while last-write-wins fields (plan, code) get overwritten cleanly. |
-| **Pydantic v2 `with_structured_output`** | Routing decisions read `state["decision"]` directly — string parsing is fragile and the #1 source of routing bugs. Structured outputs eliminate it. |
+| **Pydantic v2 `with_structured_output`** | Routing decisions read `state["decision"]` directly — parsing free text is fragile and a common source of routing bugs. Structured output avoids it. |
 | **Async node functions everywhere** | Required for token streaming and for `asyncio` tools (httpx, tavily). |
-| **Pure routing functions** | Routers contain zero LLM calls and zero I/O. They only inspect state and return a key. Easy to unit-test, impossible to deadlock. |
+| **Pure routing functions** | Routers contain zero LLM calls and zero I/O. They only inspect state and return a key. This makes them easy to unit-test and they can never block on a network call. |
 | **Iteration cap inside the router** | The cap fires regardless of what the LLM decides — the LLM cannot trap itself. |
 | **`iteration_count` incremented inside the Critic node, not the router** | Counter changes show up in LangSmith traces. Routers should be observable through their inputs alone. |
 | **Gemini (free) or GPT-4o backbone** | Runs on Gemini 3.5 Flash-Lite's free tier by default; set `OPENAI_API_KEY` to use GPT-4o instead. Swap in [src/llm.py](src/llm.py). |
@@ -287,6 +287,21 @@ with mocked node functions.
 - [demos/run_demo.py](demos/run_demo.py) — CLI demo with 3 canned tasks
 - [Dockerfile](Dockerfile) + [docker-compose.yml](docker-compose.yml) — one-command
   deploy of API + UI
+
+## Which approach is best, and why
+
+No live model has been run yet, so this project has **no measured head-to-head comparison** of
+frameworks or LLMs. The choices below are design decisions, with the reason for each. A measured
+comparison (same 10 tasks, scored for correctness, cost and time) is the next step once a key is
+available.
+
+| Question | Options considered | Chosen | Why |
+|---|---|---|---|
+| Agent framework | LangGraph, CrewAI, AutoGen, a plain LangChain chain | **LangGraph** | The task needs a loop (Critic sends work back), a hard stop and a human approval pause. LangGraph models these directly as graph edges, interrupts and checkpoints, so they can be unit-tested. CrewAI and AutoGen hide more of the control flow; a plain chain cannot loop. |
+| LLM | Gemini Flash-Lite (free tier), GPT-4o (paid), a local open model | **Gemini by default, GPT-4o optional** | Costs nothing to try, which matters for a zero-budget portfolio. GPT-4o is one setting away. A local model was left out because small models follow structured-output schemas less reliably on a laptop CPU. |
+| Routing | Parse the model's text, or structured output | **Pydantic structured output** | The router reads a typed field instead of guessing from text. |
+| Web search | Tavily, plain search scraping, a local RAG index | **Tavily** | Returns short, clean snippets ready for an LLM; RAG adds setup with little gain for a demo. |
+| Code execution | Subprocess, E2B cloud sandbox, Docker | **Subprocess (local only)** | Free and simple for one user on their own machine. It is not a sandbox, so it must be replaced before any public use. |
 
 ---
 
