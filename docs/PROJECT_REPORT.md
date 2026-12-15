@@ -66,6 +66,25 @@ It stops after `MAX_ITERATIONS` rounds (default 3) whatever the model says.
 - All nodes are `async` so results can stream live.
 - The graph pauses before the Coder (`interrupt_before=["coder"]`) for human approval.
 
+## Choice of approach
+
+No live model has been run yet, so the choices below are reasoned design decisions rather than
+measured comparisons. A measured comparison (the same ten tasks scored for correctness, cost and
+time) is planned as the next step.
+
+- **Agent framework.** LangGraph, CrewAI, AutoGen and a plain LangChain chain were considered.
+  LangGraph was chosen because the task needs a loop (the Critic can send work back), a hard stop
+  and a pause for human approval. LangGraph expresses all three as graph edges, interrupts and
+  checkpoints, which can be unit-tested. CrewAI and AutoGen hide more of the control flow, and a
+  plain chain cannot loop.
+- **Language model.** Gemini Flash-Lite on the free tier is the default because it costs nothing
+  to try. GPT-4o is available through one setting. A small local model was not chosen because such
+  models follow structured-output schemas less reliably on a laptop CPU.
+- **Routing.** Decisions are read from typed Pydantic fields rather than parsed from free text,
+  which removes a common source of routing errors.
+- **Code execution.** A subprocess with a timeout is used because it is free and simple for one
+  local user. It is not a sandbox and must be replaced (for example by E2B) before any public use.
+
 # Implementation
 
 : Table 2. Technology and versions
